@@ -114,7 +114,7 @@ int main(int argc, char** argv)
     constexpr size_t max_block_size = 1000000;
     // Allocate a 2 * max_block_size buffer, so we are sure to read at least
     // one full block into the buffer, or many smaller ones.
-    constexpr size_t buffer_size = 2 * max_block_size;
+    constexpr size_t buffer_size = 10 * max_block_size;
 
     int block_size;
     data_chunk buffer(buffer_size);
@@ -143,10 +143,13 @@ int main(int argc, char** argv)
         {
             // Check we have the magic bytes. This will automatically exit
             // if reach an incorrect part or the end of the file. 
-            if (buffer[buffer_position] != 0xf9 ||
-                buffer[buffer_position + 1] != 0xbe ||
-                buffer[buffer_position + 2] != 0xb4 ||
-                buffer[buffer_position + 3] != 0xd9)
+            // Serialized format has its bytes reversed.
+            uint32_t bootstrap_magic_value = buffer[buffer_position] + 
+                                             (buffer[buffer_position + 1] << 8) +
+                                             (buffer[buffer_position + 2] << 16) + 
+                                             (buffer[buffer_position + 3] << 24);
+                                        
+            if (bootstrap_magic_value != magic_value())
             {
                 stopped = true;
                 break;
