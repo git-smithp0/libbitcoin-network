@@ -37,20 +37,23 @@
   
   <PropertyGroup Condition="$(Configuration.IndexOf('DEXE')) != -1">
     <Linkage-curl>dynamic</Linkage-curl>
-    <Linkage-zlib>dynamic</Linkage-zlib>
+    <Linkage-libssh2>dynamic</Linkage-libssh2>
     <Linkage-openssl>dynamic</Linkage-openssl>
+    <Linkage-zlib>dynamic</Linkage-zlib>
     <Linkage-libbitcoin>dynamic</Linkage-libbitcoin>
   </PropertyGroup>
   <PropertyGroup Condition="$(Configuration.IndexOf('LEXE')) != -1">
     <Linkage-curl>ltcg</Linkage-curl>
-    <Linkage-zlib>ltcg</Linkage-zlib>
+    <Linkage-libssh2>ltcg</Linkage-libssh2>
     <Linkage-openssl>ltcg</Linkage-openssl>
+    <Linkage-zlib>ltcg</Linkage-zlib>
     <Linkage-libbitcoin>ltcg</Linkage-libbitcoin>
   </PropertyGroup>
   <PropertyGroup Condition="$(Configuration.IndexOf('SEXE')) != -1">
     <Linkage-curl>static</Linkage-curl>
-    <Linkage-zlib>static</Linkage-zlib>
+    <Linkage-libssh2>static</Linkage-libssh2>
     <Linkage-openssl>static</Linkage-openssl>
+    <Linkage-zlib>static</Linkage-zlib>
     <Linkage-libbitcoin>static</Linkage-libbitcoin>
   </PropertyGroup>
 
@@ -62,9 +65,10 @@
   </Target>
 
   <Target Name="LinkageInfo" BeforeTargets="PrepareForBuild">
-    <Message Text="Linkage-curl      : $(Linkage-curl)" Importance="high"/>
-    <Message Text="Linkage-zlib      : $(Linkage-zlib)" Importance="high"/>
+    <!--<Message Text="Linkage-curl      : $(Linkage-curl)" Importance="high"/>-->
+    <!--<Message Text="Linkage-libssh2   : $(Linkage-libssh2)" Importance="high"/>-->
     <Message Text="Linkage-openssl   : $(Linkage-openssl)" Importance="high"/>
+    <Message Text="Linkage-zlib      : $(Linkage-zlib)" Importance="high"/>
     <Message Text="Linkage-libbitcoin: $(Linkage-libbitcoin)" Importance="high"/>
   </Target>
   
