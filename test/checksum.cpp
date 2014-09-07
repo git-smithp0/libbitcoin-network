@@ -22,6 +22,8 @@
 
 using namespace bc;
 
+BOOST_AUTO_TEST_SUITE(checksum_tests)
+
 BOOST_AUTO_TEST_CASE(checksum_test)
 {
     data_chunk data = {'d', 'a', 't', 'a'};
@@ -38,3 +40,5 @@ BOOST_AUTO_TEST_CASE(checksum_test)
     data[0] = 1;
     BOOST_REQUIRE(!verify_checksum(data));
 }
+
+BOOST_AUTO_TEST_SUITE_END()
