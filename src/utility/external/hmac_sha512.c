@@ -54,36 +54,32 @@ void HMACSHA512Init(HMACSHA512CTX* context, const uint8_t* key,
     size_t key_length)
 {
     size_t i;
-    uint8_t pad[128];
-    uint8_t key_hash[64];
+    uint8_t pad[SHA512_BLOCK_LENGTH];
+    uint8_t key_hash[SHA512_DIGEST_LENGTH];
 
-    if (key_length > 128) 
+    if (key_length > SHA512_BLOCK_LENGTH)
     {
         SHA512Init(&context->ictx);
         SHA512Update(&context->ictx, key, key_length);
         SHA512Final(&context->ictx, key_hash);
         key = key_hash;
-        key_length = 64;
+        key_length = SHA512_DIGEST_LENGTH;
     }
 
     SHA512Init(&context->ictx);
-    memset(pad, 0x36, 128);
+    memset(pad, 0x36, SHA512_BLOCK_LENGTH);
 
     for (i = 0; i < key_length; i++) 
-    {
         pad[i] ^= key[i];
-    }
 
-    SHA512Update(&context->ictx, pad, 128);
+    SHA512Update(&context->ictx, pad, SHA512_BLOCK_LENGTH);
     SHA512Init(&context->octx);
-    memset(pad, 0x5c, 128);
+    memset(pad, 0x5c, SHA512_BLOCK_LENGTH);
 
     for (i = 0; i < key_length; i++) 
-    {
         pad[i] ^= key[i];
-    }
 
-    SHA512Update(&context->octx, pad, 128);
+    SHA512Update(&context->octx, pad, SHA512_BLOCK_LENGTH);
     zeroize((void*)key_hash, sizeof key_hash);
 }
 

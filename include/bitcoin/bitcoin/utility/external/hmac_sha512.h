@@ -31,7 +31,6 @@
 #include <bitcoin/bitcoin/utility/external/sha512.h>
 #include <bitcoin/bitcoin/utility/external/hmac_sha512.h>
 
-#define HMACSHA512_KEY_LENGTH 32U
 #define HMACSHA512_DIGEST_LENGTH 64U
 
 #ifdef __cplusplus
@@ -46,7 +45,7 @@ typedef struct HMACSHA512CTX
 } HMACSHA512CTX;
 
 void HMACSHA512(const uint8_t* input, size_t length, const uint8_t* key,
-    size_t key_lengt, uint8_t digest[HMACSHA512_DIGEST_LENGTH]);
+    size_t key_length, uint8_t digest[HMACSHA512_DIGEST_LENGTH]);
 
 void HMACSHA512Final(HMACSHA512CTX* context,
     uint8_t digest[HMACSHA512_DIGEST_LENGTH]);
