@@ -21,14 +21,14 @@
 #define LIBBITCOIN_BASE58_HPP
 
 #include <bitcoin/bitcoin/define.hpp>
-#include <bitcoin/bitcoin/types.hpp>
+#include <bitcoin/bitcoin/utility/data.hpp>
 
 namespace libbitcoin {
 
 BC_API bool is_base58(const char c);
 BC_API bool is_base58(const std::string& text);
 
-BC_API std::string encode_base58(const data_chunk& unencoded);
+BC_API std::string encode_base58(data_slice unencoded);
 
 BC_API data_chunk decode_base58(std::string encoded);
 
