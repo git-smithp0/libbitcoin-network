@@ -19,11 +19,9 @@
  */
 #include <bitcoin/bitcoin/utility/string.hpp>
 
-#include <istream>
 #include <string>
 #include <vector>
 #include <boost/algorithm/string.hpp>
-#include <boost/locale.hpp>
 
 namespace libbitcoin {
 
@@ -47,17 +45,4 @@ void trim(std::string& value)
     boost::trim(value);
 }
 
-std::string narrow(const std::wstring& wide)
-{
-    using namespace boost::locale;
-    return conv::utf_to_utf<char>(wide, conv::method_type::stop);
-}
-
-std::wstring widen(const std::string& narrow)
-{
-    using namespace boost::locale;
-    return conv::utf_to_utf<wchar_t>(narrow, conv::method_type::stop);
-}
-
 } // namespace libbitcoin
-
