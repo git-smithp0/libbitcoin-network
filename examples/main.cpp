@@ -1,4 +1,4 @@
-/*
+/**
  * Copyright (c) 2011-2015 libbitcoin developers (see AUTHORS)
  *
  * This file is part of libbitcoin.
@@ -18,40 +18,30 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 #include <iostream>
-#include <stdlib.h>
+#include <sstream>
 #include <string>
-#include <boost/filesystem.hpp>
-#include <boost/program_options.hpp>
 #include <bitcoin/bitcoin.hpp>
 
 BC_USE_LIBBITCOIN_MAIN
 
 int bc::main(int argc, char* argv[])
 {
-    // tcin treats file input as utf8 and translates console input to wide.
-    tcout << "Enter text to stdin..." << std::endl;
-    bc::tstring tstdin;
-    tcin >> tstdin;
-    tcout << "tcin  : " << tstdin << std::endl;
+    unicode_istream input(std::cin, std::wcin);
+    unicode_ostream output(std::cout, std::wcout);
+    unicode_ostream error(std::cerr, std::wcerr);
+
+    // Use utf-8 with output|error.
+    output << "output : acción.кошка.日本国" << std::endl;
+    error << "error : acción.кошка.日本国" << std::endl;
+
+    // input treats file input as utf8 and translates console input to utf8.
+    output << "Enter text to input..." << std::endl;
+    std::string console;
+    input >> console;
+    output << "input[0]  : " << console << std::endl;
 
     if (argc > 1)
-    {
-        const auto utf = bc::to_utf(argv[1]);
-        tcout << "targv : " << utf << std::endl;
-    }
-
-    // Use wide with tcout|tcerr.
-    const auto utf = bc::to_utf("acción.кошка.日本国");
-    tcout << "tcout : " << utf << std::endl;
-    tcerr << "tcerr : " << utf << std::endl;
-
-    // Use ascii narrow with tcout|tcerr (but not non-ascii narrow).
-    tcout << "tcout : " << "narrow" << std::endl;
-    tcerr << "tcerr : " << "narrow" << std::endl;
-
-    // Use ascii wide with wcout|wcerr (but not non-ascii wide).
-    std::wcout << "tcout : " << L"wide" << std::endl;
-    std::wcerr << "tcerr : " << L"wide" << std::endl;
+        output << "argv[1] : " << argv[1] << std::endl;
 
     return EXIT_SUCCESS;
 }
