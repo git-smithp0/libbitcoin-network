@@ -26,8 +26,7 @@ namespace chain {
 template <typename Iterator, bool SafeCheckLast>
 void transaction_input::deserialize(deserializer<Iterator, SafeCheckLast>& deserial)
 {
-    previous_output.hash = deserial.read_hash();
-    previous_output.index = deserial.read_4_bytes();
+    previous_output = output_point(deserial);
     script = chain::script(deserial);
     sequence = deserial.read_4_bytes();
 }
