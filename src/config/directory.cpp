@@ -20,7 +20,7 @@
 #include <bitcoin/bitcoin/config/directory.hpp>
 
 #include <string>
-#include <bitcoin/bitcoin/utility/unicode.hpp>
+#include <bitcoin/bitcoin/unicode/unicode.hpp>
 
 #ifdef _MSC_VER
     #include <shlobj.h>
