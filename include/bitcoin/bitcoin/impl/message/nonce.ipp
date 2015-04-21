@@ -26,7 +26,7 @@ namespace message {
 template <typename Iterator, bool SafeCheckLast>
 void nonce_base::deserialize(deserializer<Iterator, SafeCheckLast>& deserial)
 {
-    nonce = deserial.read_8_bytes();
+    nonce_ = deserial.read_8_bytes();
 
 }
 
