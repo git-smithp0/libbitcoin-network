@@ -24,7 +24,6 @@
 #include <string>
 #include <bitcoin/bitcoin/define.hpp>
 #include <bitcoin/bitcoin/message/network_address.hpp>
-#include <bitcoin/bitcoin/utility/deserializer.hpp>
 #include <bitcoin/bitcoin/utility/istream.hpp>
 #include <bitcoin/bitcoin/utility/serializer.hpp>
 
@@ -37,17 +36,17 @@ public:
 
     static const std::string satoshi_command;
 
-    address();
-
-    address(const network_address_list& addresses);
-
-    address(std::istream& stream);
-
     network_address_list& addresses();
 
     const network_address_list& addresses() const;
 
+    bool from_data(const data_chunk& data);
+
+    bool from_data(std::istream& stream);
+
     data_chunk to_data() const;
+
+    void reset();
 
     size_t satoshi_size() const;
 
