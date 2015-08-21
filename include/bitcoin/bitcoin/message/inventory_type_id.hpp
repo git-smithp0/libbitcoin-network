@@ -31,6 +31,7 @@ enum class inventory_type_id
     error,
     transaction,
     block,
+    filtered_block,
     none
 };
 
