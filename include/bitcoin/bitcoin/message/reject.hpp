@@ -33,9 +33,6 @@ namespace message {
 class BC_API reject
 {
 public:
-
-    static const std::string satoshi_command;
-
     enum class error_code : uint8_t
     {
         undefined = 0x00,
@@ -49,39 +46,28 @@ public:
         checkpoint = 0x43
     };
 
+    static reject factory_from_data(const data_chunk& data);
+    static reject factory_from_data(std::istream& stream);
+    static reject factory_from_data(reader& source);
+
+    bool from_data(const data_chunk& data);
+    bool from_data(std::istream& stream);
+    bool from_data(reader& source);
+    data_chunk to_data() const;
+    void to_data(std::ostream& stream) const;
+    void to_data(writer& sink) const;
+    bool is_valid() const;
+    void reset();
+    uint64_t satoshi_size() const;
+
+    static const std::string satoshi_command;
     std::string message;
     error_code code;
     std::string reason;
     hash_digest data;
 
-    bool from_data(const data_chunk& data);
-
-    bool from_data(std::istream& stream);
-
-    bool from_data(reader& source);
-
-    data_chunk to_data() const;
-
-    void to_data(std::ostream& stream) const;
-
-    void to_data(writer& sink) const;
-
-    bool is_valid() const;
-
-    void reset();
-
-    uint64_t satoshi_size() const;
-
-    static reject factory_from_data(const data_chunk& data);
-
-    static reject factory_from_data(std::istream& stream);
-
-    static reject factory_from_data(reader& source);
-
 private:
-
     static error_code error_code_from_byte(const uint8_t byte);
-
     static uint8_t error_code_to_byte(const error_code code);
 };
 
