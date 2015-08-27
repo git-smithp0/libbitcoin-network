@@ -28,18 +28,14 @@ namespace message {
 class BC_API get_headers : public get_blocks
 {
 public:
-
-    static const std::string satoshi_command;
-
     static get_headers factory_from_data(const data_chunk& data);
-
     static get_headers factory_from_data(std::istream& stream);
-
     static get_headers factory_from_data(reader& source);
 
     get_headers();
-
     get_headers(const block_locator start_hashes, const hash_digest hash_stop);
+
+    static const std::string satoshi_command;
 };
 
 } // end message
