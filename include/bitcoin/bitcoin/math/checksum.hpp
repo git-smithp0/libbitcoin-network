@@ -21,7 +21,9 @@
 #define LIBBITCOIN_CHECKSUM_HPP
 
 #include <algorithm>
+#include <cstddef>
 #include <cstdint>
+#include <initializer_list>
 #include <bitcoin/bitcoin/compat.hpp>
 #include <bitcoin/bitcoin/define.hpp>
 #include <bitcoin/bitcoin/utility/data.hpp>
@@ -31,21 +33,19 @@ namespace libbitcoin {
 BC_CONSTEXPR size_t checksum_size = sizeof(uint32_t);
 
 /**
- * Appends a four-byte checksum to an array.
- * Returns false if the array capacity doesn't exceed array size by the
- * required sizeof the checksum.
+ * Concatenate several data slices into a single fixed size array and append a
+ * checksum.
+ */
+template <size_t Size>
+bool build_checked_array(byte_array<Size>& out,
+    std::initializer_list<data_slice> slices);
+
+/**
+ * Appends a four-byte checksum into the end of an array.
+ * Returns false if the array is too small to contain the checksum.
  */
 template<size_t Size>
-bool insert_checksum(byte_array<Size>& out)
-{
-    if (out.max_size() - out.size() < checksum_size)
-        return false;
-
-    const auto checksum = bitcoin_checksum(out);
-    const auto bytes = to_little_endian(checksum);
-    std::copy(bytes.begin(), bytes.begin() + checksum_size, out.end());
-    return true;
-}
+bool insert_checksum(byte_array<Size>& out);
 
 /**
  * Appends a four-byte checksum of a datachunk to itself.
@@ -66,6 +66,8 @@ BC_API uint32_t bitcoin_checksum(data_slice data);
 BC_API bool verify_checksum(data_slice data);
 
 } // namespace libbitcoin
+
+#include <bitcoin/bitcoin/impl/math/checksum.ipp>
 
 #endif
 
