@@ -27,7 +27,7 @@
 #include <bitcoin/bitcoin/message/network_address.hpp>
 #include <bitcoin/bitcoin/network/channel.hpp>
 #include <bitcoin/bitcoin/network/network_settings.hpp>
-#include <bitcoin/bitcoin/network/session.hpp>
+#include <bitcoin/bitcoin/network/session_batch.hpp>
 #include <bitcoin/bitcoin/utility/threadpool.hpp>
 
 namespace libbitcoin {
@@ -37,7 +37,7 @@ class p2p;
 
 /// Outbound connections session, thread safe.
 class BC_API session_outbound
-  : public session, track<session_outbound>
+  : public session_batch, track<session_outbound>
 {
 public:
     typedef std::shared_ptr<session_outbound> ptr;
