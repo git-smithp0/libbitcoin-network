@@ -43,16 +43,16 @@ void subscriber<Args...>::subscribe(handler notifier)
 }
 
 template <typename... Args>
+void subscriber<Args...>::do_subscribe(handler notifier)
+{
+    subscriptions_.push_back(notifier);
+}
+
+template <typename... Args>
 void subscriber<Args...>::relay(Args... args)
 {
     dispatch_.ordered(&subscriber<Args...>::do_relay,
         this->shared_from_this(), args...);
-}
-
-template <typename... Args>
-void subscriber<Args...>::do_subscribe(handler notifier)
-{
-    subscriptions_.push_back(notifier);
 }
 
 template <typename... Args>
@@ -63,6 +63,7 @@ void subscriber<Args...>::do_relay(Args... args)
 
     const auto subscriptions_copy = subscriptions_;
     subscriptions_.clear();
+
     for (const auto notifier: subscriptions_copy)
         notifier(args...);
 }
