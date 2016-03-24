@@ -23,6 +23,7 @@
 #include <vector>
 #include <bitcoin/bitcoin.hpp>
 #include <bitcoin/network/define.hpp>
+#include <bitcoin/network/socket.hpp>
 
 namespace libbitcoin {
 namespace network {
@@ -39,15 +40,15 @@ public:
     void operator=(const pending_sockets&) = delete;
 
     virtual void clear();
-    virtual void store(asio::socket_ptr socket);
-    virtual void remove(asio::socket_ptr socket);
+    virtual void store(socket::ptr socket);
+    virtual void remove(socket::ptr socket);
 
 private:
-    typedef std::vector<asio::socket_ptr> list;
+    typedef std::vector<socket::ptr> list;
 
     bool safe_clear();
-    bool safe_store(asio::socket_ptr socket);
-    bool safe_remove(asio::socket_ptr socket);
+    bool safe_store(socket::ptr socket);
+    bool safe_remove(socket::ptr socket);
 
     list sockets_;
     mutable shared_mutex mutex_;

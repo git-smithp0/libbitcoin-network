@@ -22,6 +22,7 @@
 #include <algorithm>
 #include <bitcoin/bitcoin.hpp>
 #include <bitcoin/network/proxy.hpp>
+#include <bitcoin/network/socket.hpp>
 
 namespace libbitcoin {
 namespace network {
@@ -43,13 +44,13 @@ void pending_sockets::clear()
 
     // This will asynchronously invoke the handler of each pending connect.
     for (auto socket: sockets_)
-        proxy::close(socket);
+        socket->close();
 
     sockets_.clear();
     ///////////////////////////////////////////////////////////////////////////
 }
 
-void pending_sockets::store(asio::socket_ptr socket)
+void pending_sockets::store(socket::ptr socket)
 {
     // Critical Section
     ///////////////////////////////////////////////////////////////////////////
@@ -60,7 +61,7 @@ void pending_sockets::store(asio::socket_ptr socket)
     ///////////////////////////////////////////////////////////////////////////
 }
 
-void pending_sockets::remove(asio::socket_ptr socket)
+void pending_sockets::remove(socket::ptr socket)
 {
     // Critical Section
     ///////////////////////////////////////////////////////////////////////////
