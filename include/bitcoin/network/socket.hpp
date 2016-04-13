@@ -23,13 +23,14 @@
 #include <boost/asio.hpp>
 #include <bitcoin/bitcoin.hpp>
 #include <bitcoin/network/define.hpp>
+#include <bitcoin/network/locked_socket.hpp>
 
 namespace libbitcoin {
 namespace network {
 
 /// A thread safe asio socket.
 class BCT_API socket
-  : public enable_shared_from_base<socket>, track<socket>
+  : public track<socket>
 {
 public:
     typedef std::shared_ptr<socket> ptr;
@@ -42,17 +43,13 @@ public:
     void operator=(const socket&) = delete;
 
     /// Obtain an exclusive reference to the socket.
-    /// The container must be kept in scope while in use.
-    asio::socket& get_locked_socket();
+    locked_socket::ptr get_socket();
 
     /// Obtain the authority of the remote endpoint.
     config::authority get_authority() const;
 
     /// Close the contained socket.
     virtual void close();
-
-    /// Unlock the socket.
-    void unlock_socket();
 
 private:
     asio::socket socket_;
