@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2011-2019 libbitcoin developers (see AUTHORS)
+ * Copyright (c) 2011-2022 libbitcoin developers (see AUTHORS)
  *
  * This file is part of libbitcoin.
  *
@@ -25,27 +25,27 @@
 namespace libbitcoin {
 namespace network {
 
-/// Because enable_shared_from_this doesn't support inheritance.
+/// Thread safe, base class.
+/// Because enable_shared_from_this does not support inheritance.
 template <class Base>
 class enable_shared_from_base
   : public std::enable_shared_from_this<Base>
 {
 public:
-    // Simplifies capture of the shared pointer for a nop handler.
-    void nop() volatile noexcept
-    {
-    }
+    virtual ~enable_shared_from_base() noexcept;
+
+    /// Simplifies capture of the shared pointer for a nop handler.
+    void nop() volatile noexcept;
 
 protected:
+    /// Use in derived class to create shared instance of self.
     template <class Derived, system::if_base_of<Base, Derived> = true>
-    std::shared_ptr<Derived> shared_from_base() noexcept
-    {
-        // Instance (not just type) must be upcastable to Derived.
-        return std::static_pointer_cast<Derived>(this->shared_from_this());
-    }
+    std::shared_ptr<Derived> shared_from_base() noexcept;
 };
 
 } // namespace network
 } // namespace libbitcoin
+
+#include <bitcoin/network/impl/async/enable_shared_from_base.ipp>
 
 #endif
