@@ -21,6 +21,7 @@
 
 #include <atomic>
 #include <cstddef>
+#include <bitcoin/network/async/logger.hpp>
 #include <bitcoin/network/define.hpp>
 
 namespace libbitcoin {
@@ -34,12 +35,16 @@ class track
 protected:
     DEFAULT_COPY_MOVE(track);
 
-    track();
+    track(const logger& log) NOEXCEPT;
     virtual ~track() NOEXCEPT;
 
+public:
+    const logger& get_log() const NOEXCEPT;
+
 private:
-    // This is thread safe.
+    // These are thread safe.
     static std::atomic<size_t> instances_;
+    const logger& log_;
 };
 
 } // namespace network
