@@ -18,7 +18,6 @@
  */
 #include <bitcoin/network/messages/message.hpp>
 
-#include <cstdint>
 #include <bitcoin/system.hpp>
 
 namespace libbitcoin {
@@ -27,9 +26,13 @@ namespace messages {
 
 using namespace bc::system;
 
+constexpr auto empty_checksum = from_little_endian<uint32_t>(sha256::double_hash(
+    sha256::ablocks_t<0>{}));
+
 uint32_t network_checksum(const data_slice& data) NOEXCEPT
 {
-    return from_little_endian<uint32_t>(bitcoin_hash(data.size(), data.data()));
+    return data.empty() ? empty_checksum :
+        from_little_endian<uint32_t>(bitcoin_hash(data.size(), data.data()));
 }
 
 } // namespace messages
