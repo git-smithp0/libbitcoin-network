@@ -19,6 +19,7 @@
 #ifndef LIBBITCOIN_NETWORK_CONFIG_CONFIG_HPP
 #define LIBBITCOIN_NETWORK_CONFIG_CONFIG_HPP
 
+#include <bitcoin/network/config/address.hpp>
 #include <bitcoin/network/config/authority.hpp>
 #include <bitcoin/network/config/endpoint.hpp>
 
