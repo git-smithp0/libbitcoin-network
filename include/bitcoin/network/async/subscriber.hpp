@@ -21,20 +21,20 @@
 
 #include <functional>
 #include <memory>
-#include <vector>
 #include <bitcoin/network/async/asio.hpp>
+#include <bitcoin/network/error.hpp>
 
 namespace libbitcoin {
 namespace network {
 
 /// Not thread safe, non-virtual.
-template <typename Code, typename... Args>
+template <typename... Args>
 class subscriber final
 {
 public:
     DELETE_COPY_MOVE(subscriber);
 
-    typedef std::function<void(Code, Args...)> handler;
+    typedef std::function<void(const code&, Args...)> handler;
 
     // Strand is only used for assertions.
     subscriber(asio::strand& strand) NOEXCEPT;
@@ -45,15 +45,15 @@ public:
     void subscribe(handler&& handler) NOEXCEPT;
 
     /// Invokes each handler in order, on the strand, with specified arguments.
-    void notify(const Code& ec, const Args&... args) const NOEXCEPT;
+    void notify(const code& ec, const Args&... args) const NOEXCEPT;
 
     /// Invokes each handler in order, on the strand, with specified arguments,
     /// and then drops all handlers.
-    void stop(const Code& ec, const Args&... args) NOEXCEPT;
+    void stop(const code& ec, const Args&... args) NOEXCEPT;
 
     /// Invokes each handler in order, on the strand, with specified error code
     /// and default arguments, and then drops all handlers.
-    void stop_default(const Code& ec) NOEXCEPT;
+    void stop_default(const code& ec) NOEXCEPT;
 
 private:
     // This is thread safe.
@@ -61,7 +61,7 @@ private:
 
     // These are not thread safe.
     bool stopped_;
-    std::vector<handler> queue_;
+    std::vector<handler> queue_{};
 };
 
 } // namespace network
