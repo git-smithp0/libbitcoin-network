@@ -20,7 +20,7 @@
 
 BOOST_AUTO_TEST_SUITE(subscriber_tests)
 
-typedef subscriber<code, size_t> test_subscriber;
+typedef subscriber<size_t> test_subscriber;
 
 BOOST_AUTO_TEST_CASE(subscriber__subscribe__subscribed__subscriber_stopped)
 {
