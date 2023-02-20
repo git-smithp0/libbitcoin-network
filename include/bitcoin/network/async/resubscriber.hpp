@@ -19,10 +19,8 @@
 #ifndef LIBBITCOIN_NETWORK_ASYNC_RESUBSCRIBER_HPP
 #define LIBBITCOIN_NETWORK_ASYNC_RESUBSCRIBER_HPP
 
-#include <utility>
 #include <functional>
 #include <map>
-#include <memory>
 #include <utility>
 #include <bitcoin/network/async/asio.hpp>
 #include <bitcoin/network/error.hpp>
@@ -48,7 +46,7 @@ public:
 
     /// If stopped, handler is invoked with error::subscriber_stopped.
     /// If key exists, handler is invoked with error::subscriber_exists.
-    /// Otherwise hanndler retained. Subscription code is also returned here.
+    /// Otherwise handler retained. Subscription code is also returned here.
     code subscribe(handler&& handler, const Key& key) NOEXCEPT;
 
     /// Invoke each handler in order with specified arguments.

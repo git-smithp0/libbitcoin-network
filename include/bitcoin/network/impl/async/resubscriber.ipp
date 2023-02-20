@@ -39,8 +39,8 @@ resubscriber<Key, Args...>::~resubscriber() NOEXCEPT
 }
 
 template <typename Key, typename... Args>
-code resubscriber<Key, Args...>::subscribe(handler&& handler,
-    const Key& key) NOEXCEPT
+code resubscriber<Key, Args...>::
+subscribe(handler&& handler, const Key& key) NOEXCEPT
 {
     BC_ASSERT_MSG(strand_.running_in_this_thread(), "strand");
 
@@ -64,8 +64,8 @@ code resubscriber<Key, Args...>::subscribe(handler&& handler,
 }
 
 template <typename Key, typename... Args>
-void resubscriber<Key, Args...>::notify(const code& ec,
-    const Args&... args) NOEXCEPT
+void resubscriber<Key, Args...>::
+notify(const code& ec, const Args&... args) NOEXCEPT
 {
     BC_ASSERT_MSG(strand_.running_in_this_thread(), "strand");
 
@@ -90,8 +90,8 @@ void resubscriber<Key, Args...>::notify(const code& ec,
 }
 
 template <typename Key, typename... Args>
-bool resubscriber<Key, Args...>::notify_one(const Key& key, const code& ec,
-    const Args&... args) NOEXCEPT
+bool resubscriber<Key, Args...>::
+notify_one(const Key& key, const code& ec, const Args&... args) NOEXCEPT
 {
     BC_ASSERT_MSG(strand_.running_in_this_thread(), "strand");
 
@@ -113,8 +113,8 @@ bool resubscriber<Key, Args...>::notify_one(const Key& key, const code& ec,
 }
 
 template <typename Key, typename... Args>
-void resubscriber<Key, Args...>::stop(const code& ec,
-    const Args&... args) NOEXCEPT
+void resubscriber<Key, Args...>::
+stop(const code& ec, const Args&... args) NOEXCEPT
 {
     BC_ASSERT_MSG(ec, "resubscriber stopped with success code");
     BC_ASSERT_MSG(strand_.running_in_this_thread(), "strand");
@@ -128,7 +128,8 @@ void resubscriber<Key, Args...>::stop(const code& ec,
 }
 
 template <typename Key, typename... Args>
-void resubscriber<Key, Args...>::stop_default(const code& ec) NOEXCEPT
+void resubscriber<Key, Args...>::
+stop_default(const code& ec) NOEXCEPT
 {
     BC_ASSERT_MSG(strand_.running_in_this_thread(), "strand");
 
@@ -136,7 +137,8 @@ void resubscriber<Key, Args...>::stop_default(const code& ec) NOEXCEPT
 }
 
 template <typename Key, typename... Args>
-size_t resubscriber<Key, Args...>::size() const NOEXCEPT
+size_t resubscriber<Key, Args...>::
+size() const NOEXCEPT
 {
     BC_ASSERT_MSG(strand_.running_in_this_thread(), "strand");
     return map_.size();
