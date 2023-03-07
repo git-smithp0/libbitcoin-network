@@ -39,7 +39,6 @@ namespace network {
     { SUBSCRIBER(name).subscribe(std::move(handler)); }
 
 /// Not thread safe.
-/// All handlers are posted to the strand.
 class BCT_API distributor
 {
 public:
