@@ -56,6 +56,7 @@ enum class identifier
     ping,
     pong,
     reject,
+    send_address_v2,
     send_compact,
     send_headers,
     transaction,
