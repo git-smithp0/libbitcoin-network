@@ -29,7 +29,7 @@ namespace libbitcoin {
 namespace network {
 namespace messages {
 
-// The checksum is ignored by the version command.
+/// Current implementation supports no lower than version 209.
 struct BCT_API version
 {
     typedef std::shared_ptr<const version> cptr;
@@ -55,12 +55,16 @@ struct BCT_API version
     uint64_t services;
     uint64_t timestamp;
     address_item address_receiver;
+
+    /// version >= 106
     address_item address_sender;
     uint64_t nonce;
     std::string user_agent;
+
+    /// version >= 209
     uint32_t start_height;
 
-    // version >= 70001
+    /// version >= 70001
     bool relay;
 };
 

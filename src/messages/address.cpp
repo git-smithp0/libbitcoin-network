@@ -36,9 +36,6 @@ const identifier address::id = identifier::address;
 const uint32_t address::version_minimum = level::minimum_protocol;
 const uint32_t address::version_maximum = level::maximum_protocol;
 
-// Time stamps are used in address messages since protocol version 209.
-constexpr auto with_timestamp = true;
-
 // static
 typename address::cptr address::deserialize(uint32_t version,
     const system::data_chunk& data) NOEXCEPT
@@ -55,6 +52,7 @@ address address::deserialize(uint32_t version, system::reader& source) NOEXCEPT
     if (version < version_minimum || version > version_maximum)
         source.invalidate();
 
+    const auto with_timestamp = (version >= level::address_time);
     const auto size = source.read_size(max_address);
     address_items addresses;
     addresses.reserve(size);
@@ -79,7 +77,8 @@ void address::serialize(uint32_t version, writer& sink) const NOEXCEPT
 {
     BC_DEBUG_ONLY(const auto bytes = size(version);)
     BC_DEBUG_ONLY(const auto start = sink.get_write_position();)
-
+        
+    const auto with_timestamp = version >= level::address_time;
     sink.write_variable(addresses.size());
 
     for (const auto& net: addresses)
@@ -90,6 +89,7 @@ void address::serialize(uint32_t version, writer& sink) const NOEXCEPT
 
 size_t address::size(uint32_t version) const NOEXCEPT
 {
+    const auto with_timestamp = (version >= level::address_time);
     return variable_size(addresses.size()) +
         (addresses.size() * address_item::size(version, with_timestamp));
 }
