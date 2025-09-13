@@ -19,7 +19,9 @@
 #ifndef LIBBITCOIN_NETWORK_MESSAGES_RPC_MESSAGES_HPP
 #define LIBBITCOIN_NETWORK_MESSAGES_RPC_MESSAGES_HPP
 
-#include <bitcoin/network/messages/p2p/enums/identifier.hpp>
-#include <bitcoin/network/messages/p2p/ping.hpp>
+#include <bitcoin/network/messages/rpc/enums/identifier.hpp>
+#include <bitcoin/network/messages/rpc/heading.hpp>
+#include <bitcoin/network/messages/rpc/message.hpp>
+#include <bitcoin/network/messages/rpc/ping.hpp>
 
 #endif

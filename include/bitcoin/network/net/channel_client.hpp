@@ -26,6 +26,7 @@
 #include <bitcoin/network/log/log.hpp>
 #include <bitcoin/network/settings.hpp>
 #include <bitcoin/network/net/channel.hpp>
+#include <bitcoin/network/net/distributor_client.hpp>
 
 namespace libbitcoin {
 namespace network {
@@ -36,8 +37,17 @@ class BCT_API channel_client
 public:
     typedef std::shared_ptr<channel_client> ptr;
 
+    /// Construct client channel to encapsulate and communicate on the socket.
     channel_client(const logger& log, const socket::ptr& socket,
         const network::settings& settings, uint64_t identifier=zero) NOEXCEPT;
+
+    /// Idempotent, may be called multiple times.
+    void stop(const code& ec) NOEXCEPT override;
+
+private:
+    void do_stop(const code& ec) NOEXCEPT;
+
+    distributor_client distributor_;
 };
 
 } // namespace network
