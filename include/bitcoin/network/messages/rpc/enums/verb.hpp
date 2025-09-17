@@ -19,7 +19,6 @@
 #ifndef LIBBITCOIN_NETWORK_MESSAGES_RPC_VERB_HPP
 #define LIBBITCOIN_NETWORK_MESSAGES_RPC_VERB_HPP
 
-#include <unordered_map>
 #include <bitcoin/network/define.hpp>
 
 namespace libbitcoin {
@@ -41,44 +40,8 @@ enum class verb
     undefined
 };
 
-inline verb to_verb(const std::string& value) NOEXCEPT
-{
-    static const std::unordered_map<std::string, verb> map
-    {
-        { "GET", verb::get },
-        { "POST", verb::post },
-        { "PUT", verb::put },
-        { "PATCH", verb::patch },
-        { "DELETE", verb::delete_ },
-        { "HEAD", verb::head },
-        { "OPTIONS", verb::options },
-        { "TRACE", verb::trace },
-        { "CONNECT", verb::connect },
-        { "undefined", verb::undefined }
-    };
-
-    const auto found = map.find(value);
-    return found == map.end() ? verb::undefined : found->second;
-}
-
-inline std::string from_verb(verb value) NOEXCEPT
-{
-    static const std::unordered_map<verb, std::string> map
-    {
-        { verb::get, "GET" },
-        { verb::post, "POST" },
-        { verb::put, "PUT" },
-        { verb::patch, "PATCH" },
-        { verb::delete_, "DELETE" },
-        { verb::head, "HEAD" },
-        { verb::options, "OPTIONS" },
-        { verb::trace, "TRACE" },
-        { verb::connect, "CONNECT" },
-        { verb::undefined, "undefined" }
-    };
-
-    return map.at(value);
-}
+BCT_API verb to_verb(const std::string& value) NOEXCEPT;
+BCT_API const std::string& from_verb(verb value) NOEXCEPT;
 
 } // namespace rpc
 } // namespace messages
