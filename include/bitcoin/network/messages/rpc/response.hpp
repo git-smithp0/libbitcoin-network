@@ -22,7 +22,10 @@
 #include <memory>
 #include <bitcoin/system.hpp>
 #include <bitcoin/network/define.hpp>
+#include <bitcoin/network/messages/rpc/heading.hpp>
 #include <bitcoin/network/messages/rpc/enums/identifier.hpp>
+#include <bitcoin/network/messages/rpc/enums/status.hpp>
+#include <bitcoin/network/messages/rpc/enums/version.hpp>
 
 namespace libbitcoin {
 namespace network {
@@ -43,6 +46,10 @@ struct BCT_API response
 
     bool serialize(const system::data_slab& data) const NOEXCEPT;
     void serialize(system::writer& sink) const NOEXCEPT;
+
+    rpc::version version;
+    rpc::status status;
+    heading::headers_t headers{};
 };
 
 } // namespace rpc
