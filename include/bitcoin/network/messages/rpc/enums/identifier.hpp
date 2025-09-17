@@ -29,7 +29,9 @@ namespace rpc {
 enum class identifier
 {
     unknown,
-    ping
+    ping,
+    request,
+    response
 };
 
 } // namespace rpc
